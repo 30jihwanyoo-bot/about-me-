@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayden Jihwan Yoo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #034694;
+    --gold: #C8A951;
+    --white: #F5F3EE;
+    --dark: #0A0A0A;
+    --mid: #1C1C1C;
+    --muted: #5a5a5a;
+    --accent: #ED1E24;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--blue);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 50px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: 0;
+    width: 80px;
+    height: 100%;
+    background: var(--blue);
+    clip-path: polygon(0 0, 40% 0, 100% 100%, 0 100%);
+    z-index: 3;
+  }
+
+  .badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    margin-bottom: 28px;
+    width: fit-content;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .hero-name span { color: var(--gold); display: block; }
+
+  .hero-tagline {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(245,243,238,0.55);
+    max-width: 280px;
+    line-height: 1.8;
+  }
+
+  .hero-right {
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 50px;
+  }
+
+  .photo-frame { width: 280px; height: 340px; position: relative; }
+
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    top: -14px; left: -14px; right: 14px; bottom: 14px;
+    border: 2px solid var(--gold);
+    z-index: 0;
+  }
+
+  .photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    position: relative;
+    z-index: 1;
+    filter: grayscale(15%);
+  }
+
+  .photo-label {
+    position: absolute;
+    bottom: -28px; right: -20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 30px; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.4;
+    z-index: 10;
+  }
+
+  .scroll-cue span { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: var(--white);
+    animation: scrollPulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.2; transform: scaleY(0.6); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 0.95;
+    margin-bottom: 60px;
+    color: var(--white);
+  }
+
+  .about {
+    background: var(--mid);
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-body { font-size: 15px; line-height: 1.9; color: rgba(245,243,238,0.75); }
+  .about-body p + p { margin-top: 20px; }
+
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 50px; }
+
+  .stat-box { background: var(--dark); padding: 28px 24px; }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+  .interests { background: var(--dark); }
+
+  .interests-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+
+  .interest-card {
+    background: var(--mid);
+    padding: 40px 30px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.3s;
+  }
+
+  .interest-card:hover { background: #222; }
+
+  .interest-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .interest-card:hover::before { transform: scaleX(1); }
+
+  .interest-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+
+  .interest-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .interest-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  .chelsea-banner {
+    background: var(--blue);
+    padding: 80px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .chelsea-banner::before {
+    content: 'CFC';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 240px;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    right: 60px; top: 50%;
+    transform: translateY(-50%);
+    letter-spacing: -10px;
+    pointer-events: none;
+  }
+
+  .chelsea-text .section-label { color: var(--gold); }
+
+  .chelsea-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.9;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .chelsea-text p { font-size: 14px; color: rgba(245,243,238,0.65); max-width: 380px; line-height: 1.8; }
+
+  .music { background: var(--dark); padding: 100px 60px; }
+
+  .music-split { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 60px; }
+
+  .artist-card { padding: 50px 40px; position: relative; overflow: hidden; }
+  .artist-card.mj { background: #111; }
+  .artist-card.billie { background: #0d1a0d; }
+
+  .artist-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 0.9;
+    margin-bottom: 16px;
+  }
+
+  .artist-card.mj .artist-name { color: var(--gold); }
+  .artist-card.billie .artist-name { color: #7ec87e; }
+
+  .artist-genre { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+  .artist-desc { font-size: 14px; color: rgba(245,243,238,0.6); line-height: 1.8; max-width: 340px; }
+
+  .artist-img-wrap {
+    width: 100%; height: 260px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .artist-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: grayscale(20%) contrast(1.05);
+    transition: transform 0.5s ease;
+  }
+
+  .artist-card:hover .artist-img-wrap img { transform: scale(1.04); }
+
+  .artist-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #1a1a1a;
+    border: 2px dashed #333;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .artist-img-placeholder span { font-size: 32px; }
+
+  .chelsea-img-wrap {
+    width: 220px; height: 220px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid var(--gold);
+    position: relative;
+  }
+
+  .chelsea-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .chelsea-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.05);
+    border: 2px dashed rgba(200,169,81,0.4);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .chelsea-img-placeholder span { font-size: 40px; }
+
+  .upload-hint {
+    font-size: 9px; color: var(--muted);
+    letter-spacing: 1px; margin-top: 6px;
+    text-align: center; text-transform: uppercase;
+  }
+
+  .school { background: var(--mid); padding: 100px 60px; }
+
+  .teacher-card {
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 50px;
+    margin-top: 60px;
+    border-left: 4px solid var(--gold);
+  }
+
+  .teacher-avatar {
+    width: 90px; height: 90px;
+    background: var(--blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+
+  .teacher-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .teacher-title { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .teacher-quote { font-size: 14px; color: rgba(245,243,238,0.6); line-height: 1.8; font-style: italic; }
+
+  footer {
+    background: var(--dark);
+    border-top: 1px solid #1e1e1e;
+    padding: 50px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-name { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 3px; color: var(--white); }
+  .footer-copy { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { min-height: 100vh; justify-content: center; }
+    .hero-left::after { display: none; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .interests-grid { grid-template-columns: 1fr 1fr; }
+    .music-split { grid-template-columns: 1fr; }
+    section { padding: 70px 30px; }
+    .chelsea-banner { padding: 60px 30px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  @media (max-width: 560px) {
+    .interests-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr; }
+    .teacher-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="badge">Personal Portfolio</div>
+    <h1 class="hero-name">Jayden<br>Jihwan<br><span>Yoo</span></h1>
+    <p class="hero-tagline">Student. Leader. Football fan. Music lover.</p>
+  </div>
+  <div class="hero-right">
+    <div class="photo-frame">
+      <!-- PASTE YOUR PHOTO HERE as base64 or a file path -->
+      <img src="YOUR_PHOTO_HERE" alt="Jayden Jihwan Yoo">
+      <div class="photo-label">Jayden J. Yoo</div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<section class="about fade-up">
+  <div>
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Who<br>I Am</h2>
+    <div class="about-stats">
+      <div class="stat-box"><div class="stat-number">KR</div><div class="stat-label">Korean Nationality</div></div>
+      <div class="stat-box"><div class="stat-number">MY</div><div class="stat-label">Based in Malaysia</div></div>
+      <div class="stat-box"><div class="stat-number">SC</div><div class="stat-label">SSBT Member</div></div>
+      <div class="stat-box"><div class="stat-number">G8</div><div class="stat-label">Grade 8 Student</div></div>
+    </div>
+  </div>
+  <div class="about-body">
+    <p>My name is Jayden Jihwan Yoo. I am a Korean student living in Malaysia. I take school seriously and stay involved in my school community through the SSBT.</p>
+    <p>I organize events, take on leadership roles, and work with my peers to make our school better. Outside of school, I follow Chelsea FC, listen to music, and stay active on the pitch.</p>
+    <p>This page is a quick look at who I am and what I care about.</p>
+  </div>
+</section>
+
+<section class="interests fade-up">
+  <div class="section-label">What I Love</div>
+  <h2 class="section-title">My<br>Interests</h2>
+  <div class="interests-grid">
+    <div class="interest-card"><span class="interest-icon">⚽</span><div class="interest-title">Soccer</div><div class="interest-desc">Soccer is my sport. I play it, watch it, and follow it closely. There is no better game.</div></div>
+    <div class="interest-card"><span class="interest-icon">🎵</span><div class="interest-title">Music</div><div class="interest-desc">Michael Jackson and Billie Eilish are my top artists. Two different eras, same level of talent.</div></div>
+    <div class="interest-card"><span class="interest-icon">📚</span><div class="interest-title">School</div><div class="interest-desc">I genuinely like school. Learning new things keeps me moving forward.</div></div>
+    <div class="interest-card"><span class="interest-icon">🏫</span><div class="interest-title">SSBT</div><div class="interest-desc">As an SSBT member, I help keep the school safe and beautiful for everyone.</div></div>
+  </div>
+</section>
+
+<div class="chelsea-banner fade-up">
+  <div class="chelsea-text">
+    <div class="section-label">My Club</div>
+    <h2>Chelsea<br>FC</h2>
+    <p>Chelsea Football Club, based in London. Founded in 1905. One of England's most decorated clubs. Blue is the color.</p>
+  </div>
+  <div class="chelsea-img-wrap">
+    <div class="chelsea-img-placeholder" onclick="document.getElementById('chelsea-upload').click()">
+      <span>🏟️</span>
+      Add Chelsea Photo
+      <div class="upload-hint">Click to upload</div>
+    </div>
+    <img id="chelsea-img" src="" alt="Chelsea FC" style="display:none;">
+    <input type="file" id="chelsea-upload" accept="image/*" style="display:none;" onchange="loadImg(this,'chelsea-img',this.closest('.chelsea-img-wrap').querySelector('.chelsea-img-placeholder'))">
+  </div>
+</div>
+
+<section class="music fade-up">
+  <div class="section-label">My Artists</div>
+  <h2 class="section-title">The<br>Music</h2>
+  <div class="music-split">
+    <div class="artist-card mj">
+      <div class="artist-img-wrap">
+        <div class="artist-img-placeholder" onclick="document.getElementById('mj-upload').click()"><span>🎤</span>Add MJ Photo</div>
+        <img id="mj-img" src="" alt="Michael Jackson" style="display:none; width:100%; height:100%; object-fit:cover;">
+        <input type="file" id="mj-upload" accept="image/*" style="display:none;" onchange="loadImg(this,'mj-img',this.closest('.artist-img-wrap').querySelector('.artist-img-placeholder'))">
+      </div>
+      <div class="artist-genre">Pop / R&amp;B / Soul</div>
+      <div class="artist-name">Michael<br>Jackson</div>
+      <p class="artist-desc">The King of Pop. His music has shaped generations. Tracks like Thriller, Billie Jean, and Beat It remain iconic decades later.</p>
+    </div>
+    <div class="artist-card billie">
+      <div class="artist-img-wrap">
+        <div class="artist-img-placeholder" onclick="document.getElementById('billie-upload').click()"><span>🎧</span>Add Billie Photo</div>
+        <img id="billie-img" src="" alt="Billie Eilish" style="display:none; width:100%; height:100%; object-fit:cover;">
+        <input type="file" id="billie-upload" accept="image/*" style="display:none;" onchange="loadImg(this,'billie-img',this.closest('.artist-img-wrap').querySelector('.artist-img-placeholder'))">
+      </div>
+      <div class="artist-genre">Alt Pop / Indie</div>
+      <div class="artist-name">Billie<br>Eilish</div>
+      <p class="artist-desc">Billie Eilish brought something different to music. Her voice, her production, and her storytelling stand out from everything else in pop right now.</p>
+    </div>
+  </div>
+</section>
+
+<section class="school fade-up">
+  <div class="section-label">School Life</div>
+  <h2 class="section-title">My<br>Favorite<br>Teacher</h2>
+  <div class="teacher-card">
+    <div class="teacher-avatar">👨‍🏫</div>
+    <div>
+      <div class="teacher-title">Favorite Teacher</div>
+      <div class="teacher-name">Mr. Ben Amir Muhammad</div>
+      <p class="teacher-quote">"A great teacher changes the way you think. Mr. Ben Amir Muhammad is that teacher for me."</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Jayden Jihwan Yoo</div>
+  <div class="footer-copy">Kuala Kangsar, Malaysia &nbsp;|&nbsp; Korean Nationality &nbsp;|&nbsp; 2026</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  function loadImg(input, imgId, placeholder) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = document.getElementById(imgId);
+      img.src = e.target.result;
+      img.style.display = 'block';
+      placeholder.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+</script>
+
+</body>
+</html>
